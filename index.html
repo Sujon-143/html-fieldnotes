@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>HTML Fieldnotes — Learn by making</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="HTML Fieldnotes home"><span class="brand-mark">&lt;/&gt;</span><span>fieldnotes<span class="brand-light"> / HTML</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span> YOUR LITTLE WEB WORKSHOP <span class="meta-divider">·</span> LESSONS 01—08</div>
+    <a class="top-link" href="#workbench">Jump into the editor <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A HANDS-ON GUIDE TO THE WEB</div>
+        <h1>Make a page.<br><em>Understand</em> the web.</h1>
+        <p class="hero-intro">HTML is how the web gives content its shape. Pick a lesson, play with the code, and see what every tag is doing—right beside you.</p>
+        <a class="hero-cta" href="#workbench">Start with the building blocks <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a web page being built from HTML tags">
+        <div class="art-note note-top">a page in progress <span>✳</span></div>
+        <div class="paper-window">
+          <div class="paper-head"><i></i><i></i><i></i><span>your-first-page.html</span></div>
+          <div class="paper-code"><span class="code-muted">01</span> <b>&lt;main&gt;</b><br><span class="code-muted">02</span> &nbsp;&nbsp;<b>&lt;h1&gt;</b><strong>Hello, web.</strong><b>&lt;/h1&gt;</b><br><span class="code-muted">03</span> &nbsp;&nbsp;<b>&lt;p&gt;</b>Made by me.<b>&lt;/p&gt;</b><br><span class="code-muted">04</span> <b>&lt;/main&gt;</b></div>
+          <div class="paper-result"><span class="tiny-label">THE RESULT</span><h2>Hello, web.</h2><p>Made by me.</p><span class="drawn-star">✳</span></div>
+        </div>
+        <div class="art-note note-bottom">your idea → a real page <span>↗</span></div>
+        <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✳</span>
+      </div>
+      <div class="hero-foot"><span>NO SETUP REQUIRED</span><span>LEARN AT YOUR OWN PACE</span><span>BUILT FOR CURIOUS MINDS</span></div>
+    </section>
+
+    <section class="lesson-section" id="workbench">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR FIELD GUIDE</div><h2>Learn one piece <em>at a time.</em></h2></div>
+        <p>Choose a lesson to load a starting point. Then change anything in the editor—the preview keeps up as you type.</p>
+      </div>
+      <div class="lesson-layout">
+        <aside class="lesson-rail" aria-label="HTML lessons">
+          <div class="rail-heading"><span>THE LESSONS</span><span class="lesson-count">08</span></div>
+          <nav id="lesson-list"></nav>
+          <div class="rail-tip"><span class="tip-icon">✳</span><div><strong>A tiny tip</strong><p>HTML tags usually come in pairs: an opening tag and a closing tag.</p></div></div>
+        </aside>
+
+        <div class="workbench">
+          <div class="lesson-intro"><div class="lesson-title-wrap"><span class="lesson-number" id="lesson-number">01</span><div><h3 id="lesson-title">The page skeleton</h3><p id="lesson-description"></p></div></div><span class="lesson-pill" id="lesson-pill">THE BASICS</span></div>
+          <div class="concept-row"><span class="concept-label">IN THIS LESSON</span><div id="concept-tags" class="concept-tags"></div></div>
+          <div class="split-workspace">
+            <section class="editor-panel" aria-label="HTML code editor">
+              <div class="panel-head"><div><span class="panel-dot"></span><span>YOUR HTML</span></div><div class="editor-actions"><button id="reset-button" class="icon-button" type="button" title="Reset this lesson" aria-label="Reset this lesson">↺</button><button id="copy-button" class="copy-button" type="button">Copy code</button></div></div>
+              <div class="editor-shell"><div class="line-numbers" id="line-numbers" aria-hidden="true">1</div><textarea id="code-editor" aria-label="Edit the HTML code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+              <div class="editor-foot"><span><span class="live-dot"></span> LIVE PREVIEW</span><span>HTML only <span class="key-hint">⌘ / Ctrl + Enter</span></span></div>
+            </section>
+            <section class="preview-panel" aria-label="Live page preview">
+              <div class="panel-head preview-head"><div><span class="panel-dot preview-dot"></span><span>THE PAGE</span></div><span class="preview-caption">YOUR CODE, IN ACTION</span></div>
+              <div class="preview-stage"><iframe id="preview" title="Live preview of your HTML" sandbox="" loading="eager"></iframe><div id="empty-preview" class="empty-preview" hidden><span>✳</span><p>Your page will appear here.</p></div></div>
+              <div class="preview-foot"><span><span class="live-dot"></span> UPDATES AS YOU TYPE</span><span>ISOLATED PREVIEW</span></div>
+            </section>
+          </div>
+          <div class="lesson-bottom"><div class="learn-note"><span class="note-star">✳</span><div><span class="concept-label">WHAT TO NOTICE</span><p id="lesson-note"></p></div></div><button class="next-button" id="next-button" type="button">Next lesson <span>→</span></button></div>
+        </div>
+      </div>
+    </section>
+    <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">&lt;/&gt;</span><span>fieldnotes<span class="brand-light"> / HTML</span></span></a><span>MADE FOR THE MOMENT YOU GET CURIOUS.</span><a href="#top">Back to the top ↑</a></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
