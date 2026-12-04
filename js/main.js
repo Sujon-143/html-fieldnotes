@@ -128,7 +128,7 @@ function renderLessonList() {
 }
 
 function selectLesson(index) {
-  savedEdits.set(activeLesson, editor.value);
+  if (index !== activeLesson) savedEdits.set(activeLesson, editor.value);
   activeLesson = index;
   const lesson = lessons[index];
   document.querySelector("#lesson-number").textContent = String(index + 1).padStart(2, "0");
@@ -200,6 +200,40 @@ document.querySelector("#copy-button").addEventListener("click", async () => {
     editor.select();
     showToast("Select the code and copy it");
   }
+});
+
+const workspace = document.querySelector(".split-workspace");
+const editorTab = document.querySelector("#editor-tab");
+const previewTab = document.querySelector("#preview-tab");
+function showMobileView(view) {
+  const showPreview = view === "preview";
+  workspace.classList.toggle("show-preview", showPreview);
+  editorTab.classList.toggle("active", !showPreview);
+  previewTab.classList.toggle("active", showPreview);
+  editorTab.setAttribute("aria-selected", String(!showPreview));
+  previewTab.setAttribute("aria-selected", String(showPreview));
+}
+editorTab.addEventListener("click", () => showMobileView("editor"));
+previewTab.addEventListener("click", () => showMobileView("preview"));
+document.querySelectorAll(".mobile-shortcuts button").forEach(button => {
+  button.addEventListener("click", () => {
+    editor.focus();
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    const before = button.dataset.before || "";
+    const after = button.dataset.after || "";
+    const selected = editor.value.slice(start, end);
+    editor.setRangeText(`${before}${selected}${after}`, start, end, "end");
+    const cursor = button.dataset.cursor;
+    if (cursor !== undefined) {
+      const position = start + Number(cursor) + selected.length;
+      editor.setSelectionRange(position, position);
+    } else if (!selected) {
+      const position = start + before.length;
+      editor.setSelectionRange(position, position);
+    }
+    updatePreview();
+  });
 });
 
 renderLessonList();

@@ -53,15 +53,27 @@
         <div class="workbench">
           <div class="lesson-intro"><div class="lesson-title-wrap"><span class="lesson-number" id="lesson-number">01</span><div><h3 id="lesson-title">The page skeleton</h3><p id="lesson-description"></p></div></div><span class="lesson-pill" id="lesson-pill">THE BASICS</span></div>
           <div class="concept-row"><span class="concept-label">IN THIS LESSON</span><div id="concept-tags" class="concept-tags"></div></div>
+          <div class="mobile-view-switch" role="tablist" aria-label="Choose the code editor or preview">
+            <button class="mobile-view-tab active" id="editor-tab" type="button" role="tab" aria-selected="true" aria-controls="editor-panel">Code <span>01</span></button>
+            <button class="mobile-view-tab" id="preview-tab" type="button" role="tab" aria-selected="false" aria-controls="preview-panel">Preview <span class="preview-tab-status">LIVE</span></button>
+          </div>
           <div class="split-workspace">
-            <section class="editor-panel" aria-label="HTML code editor">
+            <section class="editor-panel" id="editor-panel" aria-label="HTML code editor">
               <div class="panel-head"><div><span class="panel-dot"></span><span>YOUR HTML</span></div><div class="editor-actions"><button id="reset-button" class="icon-button" type="button" title="Reset this lesson" aria-label="Reset this lesson">↺</button><button id="copy-button" class="copy-button" type="button">Copy code</button></div></div>
+              <div class="mobile-shortcuts" aria-label="Insert HTML snippets">
+                <span>INSERT</span>
+                <button type="button" data-before="<h2>" data-after="</h2>" aria-label="Insert a level two heading">&lt;h2&gt;</button>
+                <button type="button" data-before="<p>" data-after="</p>" aria-label="Insert a paragraph">&lt;p&gt;</button>
+                <button type="button" data-before="<a href=&quot;&quot;>" data-after="</a>" data-cursor="9" aria-label="Insert a link">&lt;a&gt;</button>
+                <button type="button" data-before=" alt=&quot;&quot;" data-after="" data-cursor="8" aria-label="Insert an alt attribute">alt</button>
+                <button type="button" data-before=" style=&quot;&quot;" data-after="" data-cursor="8" aria-label="Insert a style attribute">style</button>
+              </div>
               <div class="editor-shell"><div class="line-numbers" id="line-numbers" aria-hidden="true">1</div><textarea id="code-editor" aria-label="Edit the HTML code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
               <div class="editor-foot"><span><span class="live-dot"></span> LIVE PREVIEW</span><span>HTML only <span class="key-hint">⌘ / Ctrl + Enter</span></span></div>
             </section>
-            <section class="preview-panel" aria-label="Live page preview">
+            <section class="preview-panel" id="preview-panel" aria-label="Live page preview">
               <div class="panel-head preview-head"><div><span class="panel-dot preview-dot"></span><span>THE PAGE</span></div><span class="preview-caption">YOUR CODE, IN ACTION</span></div>
-              <div class="preview-stage"><iframe id="preview" title="Live preview of your HTML" sandbox="" loading="eager"></iframe><div id="empty-preview" class="empty-preview" hidden><span>✳</span><p>Your page will appear here.</p></div></div>
+              <div class="preview-stage"><iframe id="preview" title="Live preview of your HTML" sandbox="" loading="eager"></iframe></div>
               <div class="preview-foot"><span><span class="live-dot"></span> UPDATES AS YOU TYPE</span><span>ISOLATED PREVIEW</span></div>
             </section>
           </div>
